@@ -1,0 +1,27 @@
+/time set d
+/time set day
+/weather clear
+/time
+/time set noon
+/time set 0
+/time set 0s
+/time set 100s
+/time set 2000s
+/time set 2000
+/time set 3000
+/time set 3500
+/time set 2500
+/time set 1000
+/time set 10
+/time set 6000
+/time set 10000
+/time set 15000
+/time set 13000
+/tick freeze
+/time set day
+/time set 1300
+/time set 1300s
+/time set 1300
+/time set 13000
+/time set 14000
+/time set 12000
