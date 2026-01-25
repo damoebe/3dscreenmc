@@ -1,11 +1,17 @@
 package me.damoebe.threedscreenmc;
 
 
+import com.mojang.blaze3d.platform.Window;
+import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 
@@ -14,10 +20,12 @@ import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import org.apache.commons.io.IOUtils;
+import org.joml.Matrix4f;
+import org.joml.Vector2f;
+import org.joml.Vector4f;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -29,7 +37,7 @@ import java.util.List;
 @Mod.EventBusSubscriber(modid = Main.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ModEvents {
 
-    private static final int smooth_factor = 5; // aka max size of target rotation list
+    private static final int smooth_factor = 7; // aka max size of target rotation list
 
     private static List<Rotation> target_rotations = List.of(new Rotation(1, 1)); // 1 & 1 because of deviation
 
@@ -39,35 +47,6 @@ public class ModEvents {
         if (event.getOverlay() == VanillaGuiOverlay.CROSSHAIR.type()) {
             event.setCanceled(true);
         }
-    }
-
-    // add face detection influenced crosshair
-    @SubscribeEvent
-    public static void onRenderGuiPost(RenderGuiOverlayEvent.Post event) {
-        Minecraft mc = Minecraft.getInstance();
-
-        if (mc.player == null || mc.options.hideGui) return;
-        if (!mc.options.getCameraType().isFirstPerson()) return;
-
-        GuiGraphics guiGraphics = event.getGuiGraphics();
-
-        int screenWidth = mc.getWindow().getGuiScaledWidth();
-        int screenHeight = mc.getWindow().getGuiScaledHeight();
-
-        Rotation rotation = Rotation.getAverageRotation(target_rotations);
-
-        int size = 16;
-        // get root x and y cords from face detector
-        int x = screenWidth - (int) (((rotation.getYaw()+90)/180) * screenWidth);
-        int y = screenHeight - (int) (((rotation.getPitch()+90)/180) * screenHeight);
-
-        guiGraphics.blit(new ResourceLocation("threedscreenmc", "textures/crosshair.png"),
-            x, y,
-            0, 0,
-            size, size,
-            size, size
-        );
-
     }
 
     // Changes the camera pitch and yaw relative to the average target rotation
@@ -106,16 +85,28 @@ public class ModEvents {
 
         Main.LOGGER.info("Player logged in.");
         Player player = event.getPlayer();
-        player.sendSystemMessage(Component.literal("ThreeDScreenMC is activated! "));
+        player.sendSystemMessage(Component.literal("ThreeDScreenMC is activated! " + Main.exception));
 
         Thread thread = new Thread(() -> {
 
             // python analyser file
-            String python_path = System.getProperty("user.dir").replace("run", "") + "face_detector.py";
+            InputStream is = Thread.currentThread()
+                .getContextClassLoader()
+                .getResourceAsStream("face_detector.py");
+            Reader reader = new InputStreamReader(is);
 
-            // python exe location
-            ProcessBuilder builder = new ProcessBuilder(Arrays.asList(System.getProperty("user.home") +
-                    "\\PycharmProjects\\3dscreen\\.venv\\Scripts\\python.exe", python_path));
+            File faceFile = new File(System.getProperty("user.home") + "/face_detector.py");
+            try {
+                faceFile.createNewFile();
+                OutputStream outputStream = new FileOutputStream(faceFile);
+                IOUtils.copy(reader, outputStream);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+
+            // TODO: replace with default python exe 
+            ProcessBuilder builder = new ProcessBuilder(System.getProperty("user.home") + "\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", faceFile.getAbsolutePath());
+
 
             builder.redirectErrorStream(true);
 
@@ -144,6 +135,7 @@ public class ModEvents {
                         }
 
                     }else{
+                        Main.LOGGER.warn(line);
                         Main.LOGGER.warn("Can not read the stream. If face detection does not work check log for errors.");
                     }
 

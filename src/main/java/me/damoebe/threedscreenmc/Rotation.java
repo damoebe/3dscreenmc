@@ -31,6 +31,9 @@ public class Rotation{
         return new Rotation(yaw/rotationList.size(), pitch/rotationList.size());
     }
 
+    public Rotation add(Rotation rotation){
+        return new Rotation(this.yaw + rotation.getYaw(), this.pitch + rotation.getPitch());
+    }
     @Override
     public String toString(){
         return yaw + " " + pitch;

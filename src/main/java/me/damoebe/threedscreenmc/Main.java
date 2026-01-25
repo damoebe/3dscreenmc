@@ -14,6 +14,9 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 import org.slf4j.Logger;
 
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+
 // The value here should match an entry in the META-INF/mods.toml file
 @Mod(Main.MODID)
 public class Main {
@@ -34,15 +37,28 @@ public class Main {
         MinecraftForge.EVENT_BUS.register(this);
     }
 
+    public static String exception = "";
+
     private void commonSetup(final FMLCommonSetupEvent event) {
 
         // Some common setup code
-
-    }
-
-    // Add the example block item to the building blocks tab
-    private void addCreative(BuildCreativeModeTabContentsEvent event) {
-
+        File file = new File(System.getProperty("user.home") + "\\AppData\\Local\\Programs\\Python\\Python312\\python.exe");
+        if (file.exists()){
+            LOGGER.info("Python.exe found!");
+            // install everything needed for python face-detection
+            try {
+                Runtime runtime = Runtime.getRuntime();
+                runtime.exec("pip install mediapipe");
+                runtime.exec("pip install screeninfo");
+                runtime.exec("pip install opencv-python");
+            } catch (IOException e) {
+                exception = e.getMessage();
+                throw new RuntimeException(e);
+            }
+        }else{
+            LOGGER.error("Can not find the python exe! Please make sure to have your python.exe located in "
+                    + System.getProperty("user.home") + "\\AppData\\Local\\Programs\\Python\\Python312\\python.exe");
+        }
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call

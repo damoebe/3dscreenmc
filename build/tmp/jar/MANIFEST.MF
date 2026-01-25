@@ -1,9 +1,9 @@
 Manifest-Version: 1.0
 Specification-Title: threedscreenmc
-Specification-Vendor: 
+Specification-Vendor: Damoebe
 Specification-Version: 1
 Implementation-Title: threedscreenmc
-Implementation-Version: 1.0-SNAPSHOT
-Implementation-Vendor: 
-Implementation-Timestamp: 2025-12-19T20:28:10+0100
+Implementation-Version: 1.0
+Implementation-Vendor: Damoebe
+Implementation-Timestamp: 2026-01-25T20:29:55+0100
 

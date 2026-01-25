@@ -11,13 +11,18 @@
       "minecraft:cherry_grove": "2025-12-18 16:20:40 +0100",
       "minecraft:sunflower_plains": "2025-12-18 16:21:31 +0100",
       "minecraft:birch_forest": "2025-12-17 19:44:20 +0100",
+      "minecraft:savanna_plateau": "2025-12-20 19:43:19 +0100",
+      "minecraft:stony_peaks": "2025-12-23 22:28:34 +0100",
+      "minecraft:sparse_jungle": "2026-01-25 20:25:19 +0100",
       "minecraft:river": "2025-12-17 19:42:56 +0100",
       "minecraft:stony_shore": "2025-12-18 16:19:25 +0100",
       "minecraft:grove": "2025-12-18 15:41:40 +0100",
       "minecraft:forest": "2025-12-17 19:43:49 +0100",
       "minecraft:ocean": "2025-12-18 16:23:04 +0100",
+      "minecraft:flower_forest": "2025-12-20 19:43:18 +0100",
       "minecraft:frozen_peaks": "2025-12-18 16:20:42 +0100",
       "minecraft:old_growth_birch_forest": "2025-12-17 20:16:02 +0100",
+      "minecraft:savanna": "2026-01-25 20:21:14 +0100",
       "minecraft:plains": "2025-12-15 20:59:27 +0100"
     },
     "done": false
@@ -91,6 +96,78 @@
   "minecraft:recipes/building_blocks/spruce_wood": {
     "criteria": {
       "has_log": "2025-12-18 16:16:19 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/spruce_hanging_sign": {
+    "criteria": {
+      "has_stripped_logs": "2025-12-19 23:29:28 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/stripped_spruce_wood": {
+    "criteria": {
+      "has_log": "2025-12-19 23:29:28 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/oak_planks": {
+    "criteria": {
+      "has_logs": "2025-12-19 23:30:05 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/stripped_oak_wood": {
+    "criteria": {
+      "has_log": "2025-12-19 23:30:05 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/oak_hanging_sign": {
+    "criteria": {
+      "has_stripped_logs": "2025-12-19 23:30:05 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/purple_bed": {
+    "criteria": {
+      "has_purple_wool": "2025-12-19 23:30:48 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/painting": {
+    "criteria": {
+      "has_wool": "2025-12-19 23:30:48 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/purple_carpet": {
+    "criteria": {
+      "has_purple_wool": "2025-12-19 23:30:48 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/purple_banner": {
+    "criteria": {
+      "has_purple_wool": "2025-12-19 23:30:48 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/misc/yellow_dye_from_dandelion": {
+    "criteria": {
+      "has_dandelion": "2025-12-19 23:37:12 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/composter": {
+    "criteria": {
+      "has_wood_slab": "2025-12-19 23:38:37 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/barrel": {
+    "criteria": {
+      "has_wood_slab": "2025-12-19 23:38:37 +0100"
     },
     "done": true
   },
