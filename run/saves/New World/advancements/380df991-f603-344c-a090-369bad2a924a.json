@@ -12,6 +12,7 @@
       "minecraft:sunflower_plains": "2025-12-18 16:21:31 +0100",
       "minecraft:birch_forest": "2025-12-17 19:44:20 +0100",
       "minecraft:savanna_plateau": "2025-12-20 19:43:19 +0100",
+      "minecraft:beach": "2026-01-31 20:02:56 +0100",
       "minecraft:stony_peaks": "2025-12-23 22:28:34 +0100",
       "minecraft:sparse_jungle": "2026-01-25 20:25:19 +0100",
       "minecraft:river": "2025-12-17 19:42:56 +0100",
@@ -168,6 +169,86 @@
   "minecraft:recipes/decorations/barrel": {
     "criteria": {
       "has_wood_slab": "2025-12-19 23:38:37 +0100"
+    },
+    "done": true
+  },
+  "minecraft:adventure/root": {
+    "criteria": {
+      "killed_something": "2026-01-26 17:25:38 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/food/cooked_porkchop": {
+    "criteria": {
+      "has_porkchop": "2026-01-26 17:25:39 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/food/cooked_porkchop_from_campfire_cooking": {
+    "criteria": {
+      "has_porkchop": "2026-01-26 17:25:39 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/food/cooked_porkchop_from_smoking": {
+    "criteria": {
+      "has_porkchop": "2026-01-26 17:25:39 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/chest": {
+    "criteria": {
+      "has_lots_of_items": "2026-01-31 20:05:13 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/light_blue_bed": {
+    "criteria": {
+      "has_light_blue_wool": "2026-03-15 15:36:15 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/light_blue_carpet": {
+    "criteria": {
+      "has_light_blue_wool": "2026-03-15 15:36:15 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/light_blue_banner": {
+    "criteria": {
+      "has_light_blue_wool": "2026-03-15 15:36:15 +0100"
+    },
+    "done": true
+  },
+  "minecraft:adventure/kill_all_mobs": {
+    "criteria": {
+      "minecraft:skeleton": "2026-09-11 21:17:27 +0200",
+      "minecraft:creeper": "2026-09-11 21:17:04 +0200",
+      "minecraft:zombie": "2026-09-11 21:16:41 +0200"
+    },
+    "done": false
+  },
+  "minecraft:adventure/kill_a_mob": {
+    "criteria": {
+      "minecraft:zombie": "2026-09-11 21:16:41 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/misc/firework_rocket_simple": {
+    "criteria": {
+      "has_gunpowder": "2026-09-11 21:17:08 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/redstone/tnt": {
+    "criteria": {
+      "has_gunpowder": "2026-09-11 21:17:08 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/misc/bone_meal": {
+    "criteria": {
+      "has_bone": "2026-09-11 21:17:27 +0200"
     },
     "done": true
   },
